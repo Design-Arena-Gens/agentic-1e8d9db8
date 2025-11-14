@@ -1,0 +1,70 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: dark;
+  font-family: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  background-color: #05070a;
+  background-image: radial-gradient(circle at top, rgba(79, 70, 229, 0.35), transparent 55%),
+    radial-gradient(circle at bottom, rgba(255, 107, 53, 0.25), transparent 55%);
+}
+
+body {
+  min-height: 100vh;
+  background: #05070a;
+  color: #f8fafc;
+}
+
+.fancy-scroll::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+.fancy-scroll::-webkit-scrollbar-track {
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.fancy-scroll::-webkit-scrollbar-thumb {
+  background: rgba(79, 70, 229, 0.6);
+  border-radius: 999px;
+  border: 2px solid rgba(15, 16, 24, 0.95);
+}
+
+.fancy-scroll::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 107, 53, 0.8);
+}
+
+.gradient-border {
+  position: relative;
+  isolation: isolate;
+}
+
+.gradient-border::before {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  padding: 1px;
+  background: linear-gradient(135deg, rgba(79, 70, 229, 0.85), rgba(255, 107, 53, 0.85), rgba(4, 217, 255, 0.85));
+  -webkit-mask:
+    linear-gradient(#000, #000) content-box,
+    linear-gradient(#000, #000);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  z-index: -1;
+}
+
+.title-glow {
+  text-shadow: 0 4px 30px rgba(255, 107, 53, 0.4), 0 0 10px rgba(79, 70, 229, 0.45);
+}
+
+.soft-glow {
+  box-shadow: 0 0 45px rgba(79, 70, 229, 0.35);
+}
+
+.glass-panel {
+  background: rgba(16, 19, 26, 0.88);
+  border: 1px solid rgba(79, 70, 229, 0.15);
+  backdrop-filter: blur(12px);
+}
